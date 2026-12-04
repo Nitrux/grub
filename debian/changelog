@@ -1,3 +1,10 @@
+grub2 (2.14-5+nitrux5) nitrux; urgency=medium
+
+  * Synchronize SBAT generation 7 with Debian while retaining the Nitrux vendor entry.
+  * Verify each signed EFI image with the supplied certificate.
+
+ -- Uri Herrera <uri_herrera@nxos.org>  Fri, 04 Dec 2026 00:47:40 -0600
+
 grub2 (2.14-5+nitrux4) nitrux; urgency=medium
 
   * Use the Nitrux EFI vendor path and ship the public Secure Boot certificate.

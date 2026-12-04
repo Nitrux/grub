@@ -26,8 +26,8 @@ if [ ! -r "$cert" ]; then
 	exit 2
 fi
 
-if ! command -v sbsign >/dev/null 2>&1; then
-	echo "sbsign is required to create grub-efi-amd64-signed." >&2
+if ! command -v sbsign >/dev/null 2>&1 || ! command -v sbverify >/dev/null 2>&1; then
+	echo "sbsign and sbverify are required to create grub-efi-amd64-signed." >&2
 	exit 2
 fi
 
@@ -39,6 +39,7 @@ for image in "$input_dir"/*.efi; do
 	filename=${image##*/}
 	sbsign --key "$key" --cert "$cert" \
 		--output "$output_dir/$filename.signed" "$image"
+	sbverify --cert "$cert" "$output_dir/$filename.signed" >/dev/null
 done
 
 if [ "$found" -eq 0 ]; then

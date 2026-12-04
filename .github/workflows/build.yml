@@ -58,6 +58,9 @@ jobs:
           apt install --no-install-recommends -y ruby-full
           gem install --no-document package_cloud
 
+      - name: Validate EFI signing and SBAT checks
+        run: python3 debian/tests/test-sign-efi-images.py
+
       - name: Prepare Secure Boot signing files
         env:
           GRUB_SB_KEY_B64: ${{ secrets.GRUB_SB_KEY_B64 }}
