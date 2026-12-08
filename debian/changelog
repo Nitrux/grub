@@ -1,3 +1,10 @@
+grub2 (2.14-5+nitrux6) nitrux; urgency=medium
+
+  * Bundle the Nitrux Terminus fonts in the signed EFI images.
+  * Load bundled theme fonts to avoid Secure Boot font policy errors.
+
+ -- Uri Herrera <uri_herrera@nxos.org>  Tue, 08 Dec 2026 09:32:37 -0600
+
 grub2 (2.14-5+nitrux5) nitrux; urgency=medium
 
   * Synchronize SBAT generation 7 with Debian while retaining the Nitrux vendor entry.

@@ -1,0 +1,33 @@
+From: Uri Herrera <uri_herrera@nxos.org>
+Subject: Load Nitrux theme fonts from the signed EFI image
+Forwarded: not-needed
+
+Prefer bundled Terminus fonts so Secure Boot does not reject external font
+loads. Retain the disk paths for EFI images without the bundled fonts.
+
+--- a/util/grub.d/00_header.in
++++ b/util/grub.d/00_header.in
+@@ -272,9 +272,22 @@
+ 	themedir="`dirname "$GRUB_THEME"`"
+ 	for x in "$themedir"/*.pf2 "$themedir"/f/*.pf2; do
+ 	    if [ -f "$x" ]; then
+-		cat << EOF
++		case "$x" in
++		    /usr/share/grub/themes/nitrux/terminus-12.pf2|/usr/share/grub/themes/nitrux/terminus-14.pf2|/usr/share/grub/themes/nitrux/terminus-16.pf2|/usr/share/grub/themes/nitrux/terminus-18.pf2)
++			cat << EOF
++if [ -f (memdisk)/fonts/`basename "$x"` ]; then
++  loadfont (memdisk)/fonts/`basename "$x"`
++else
++  loadfont (\$root)`make_system_path_relative_to_its_root $x`
++fi
++EOF
++			;;
++		    *)
++			cat << EOF
+ loadfont (\$root)`make_system_path_relative_to_its_root $x`
+ EOF
++			;;
++		esac
+ 	    fi
+ 	done
+ 	if [ x"`echo "$themedir"/*.jpg`" != x"$themedir/*.jpg" ] || [ x"`echo "$themedir"/*.jpeg`" != x"$themedir/*.jpeg" ]; then

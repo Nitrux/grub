@@ -77,3 +77,4 @@ upstream/fix-for-gcc-2.16-2.patch
 upstream/fix-for-gcc-2.16-3.patch
 upstream/fix-for-gcc-2.16-4.patch
 upstream/efi-sb-Fix-boot-failure-when-shim-validation-is-disa.patch
+nitrux-load-bundled-theme-fonts.patch

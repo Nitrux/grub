@@ -91,6 +91,9 @@ mkdir -p "$workdir/memdisk/fonts"
 for name in "memdisk" "memdisk-cd" "memdisk-netboot"; do
         mkdir -p "$workdir/$name/fonts"
         cp "$grub_core/../unicode.pf2" "$workdir/$name/fonts"
+        for size in 12 14 16 18; do
+                cp "/usr/share/grub/themes/nitrux/terminus-$size.pf2" "$workdir/$name/fonts"
+        done
 done
 
 mksquashfs "$workdir/memdisk-cd" "$workdir/memdisk-cd.squashfs" -comp xz
