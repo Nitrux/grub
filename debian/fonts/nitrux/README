@@ -1,0 +1,11 @@
+Terminus fonts used by the Nitrux GRUB theme.
+
+Copied without modification from Nitrux/nitrux-grub-theme commit
+75544b835c661b1dddde1cf14039772689fda2e7,
+usr/share/grub/themes/nitrux/terminus-{12,14,16,18}.pf2.
+
+These are build inputs for the signed EFI images. They are not installed
+into the theme directory by the GRUB binary packages.
+
+Upstream font: https://terminus-font.sourceforge.net/
+License: SIL Open Font License 1.1; see debian/copyright.

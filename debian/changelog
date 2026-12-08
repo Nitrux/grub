@@ -1,3 +1,10 @@
+grub2 (2.14-5+nitrux7) nitrux; urgency=medium
+
+  * Include the Terminus font files in the GRUB packaging sources.
+  * Remove the theme package build dependency unavailable in Debian Actions builds.
+
+ -- Uri Herrera <uri_herrera@nxos.org>  Tue, 08 Dec 2026 09:44:47 -0600
+
 grub2 (2.14-5+nitrux6) nitrux; urgency=medium
 
   * Bundle the Nitrux Terminus fonts in the signed EFI images.
