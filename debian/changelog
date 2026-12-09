@@ -1,3 +1,9 @@
+grub2 (2.14-5+nitrux8) nitrux; urgency=medium
+
+  * Use the pinned Debian snapshot for CA certificate installation.
+
+ -- Uri Herrera <uri_herrera@nxos.org>  Wed, 09 Dec 2026 13:11:56 -0600
+
 grub2 (2.14-5+nitrux7) nitrux; urgency=medium
 
   * Include the Terminus font files in the GRUB packaging sources.
